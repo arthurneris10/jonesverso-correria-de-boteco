@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111b2b">
+  <title>Jonesverso — Correria de Boteco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Jogo Correria de Boteco">
+    <canvas id="game" aria-label="Rua de São Paulo vista em perspectiva"></canvas>
+    <header class="hud" id="hud" aria-live="polite">
+      <div class="brand"><span class="brand-mark">J</span><span>JONES<span class="brand-light">VERSO</span></span></div>
+      <div class="item-counter" title="Cervejas"><img src="canva-kit/assets/icone-cerveja.svg" alt=""><strong id="beers">0</strong></div>
+      <div class="item-counter" title="Drinks"><img src="canva-kit/assets/icone-drink.svg" alt=""><strong id="drinks">0</strong></div>
+      <div class="item-counter" title="Águas"><img src="canva-kit/assets/icone-agua.svg" alt=""><strong id="waters">0</strong></div>
+      <div class="level-badge" id="levelBadge">NÍVEL 1</div>
+      <button class="pause-button" id="pauseButton" aria-label="Pausar jogo">Ⅱ</button>
+    </header>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <section class="screen start-screen" id="startScreen">
+      <div class="eyebrow"><span class="pulse-dot"></span> ANTES DA LARGADA</div>
+      <h1>Correria<br><em>de Boteco</em></h1>
+      <p>Bem-vindo à correria! Ajude o Jones a chegar ao jogo do Interativo.</p>
+      <div class="start-options">
+        <button class="primary-button" id="startButton">JÁ SEI JOGAR <span>→</span></button>
+        <button class="secondary-button" id="tutorialButton">PRECISO APRENDER <span>?</span></button>
+      </div>
+    </section>
+    <section class="screen tutorial-screen hidden" id="tutorialScreen">
+      <div class="eyebrow"><span class="pulse-dot"></span> ANTES DA LARGADA</div>
+      <h2>Como jogar</h2>
+      <div class="tutorial-grid">
+        <div class="tutorial-card"><span class="tutorial-icon cone-icon">↔</span><strong>PISTA</strong><span>Troque de pista<br>← →</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-comanda.svg" alt=""></span><strong>COMANDA</strong><span>Pule por cima<br>↑</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-mesa.svg" alt=""></span><strong>MESA</strong><span>Deslize por baixo<br>↓</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-cerveja.svg" alt=""></span><strong>CERVEJA</strong><span>+100 pontos. A visão embaça mais a partir do nível 3.</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-agua.svg" alt=""></span><strong>ÁGUA</strong><span>A cada 10 cervejas que passam, mesmo sem coletar. Reduz 1 nível da embriaguez.</span></div>
+        <div class="tutorial-card tutorial-wide"><span class="tutorial-icon"><img src="canva-kit/assets/icone-drink.svg" alt=""></span><strong>DRINK</strong><span>O primeiro aparece desde o começo; depois, a cada 8 cervejas que passam. 5s invencível e +100% de velocidade; depois, +25% permanente por drink. Cervejas valem 200 durante o poder.</span></div>
+      </div>
+      <p class="tutorial-controls">Setas ou WASD. No celular, toque nos controles ou deslize na tela.</p>
+      <div class="tutorial-actions">
+        <button class="secondary-button" id="tutorialBackButton">VOLTAR</button>
+        <button class="primary-button" id="tutorialStartButton">BORA PRA RUA <span>→</span></button>
+      </div>
+    </section>
+    <section class="screen end-screen hidden" id="endScreen">
+      <div class="eyebrow" id="endEyebrow">FIM DA CORRERIA</div>
+      <h2 id="endTitle">Eita, Jones!</h2>
+      <p id="endMessage">A rua continua amanhã.</p>
+      <div class="run-stats">
+        <div><img src="canva-kit/assets/icone-cerveja.svg" alt=""><strong id="finalBeers">0</strong><span>CERVEJAS</span></div>
+        <div><img src="canva-kit/assets/icone-drink.svg" alt=""><strong id="finalDrinks">0</strong><span>DRINKS</span></div>
+        <div><img src="canva-kit/assets/icone-agua.svg" alt=""><strong id="finalWaters">0</strong><span>ÁGUAS</span></div>
+      </div>
+      <button class="primary-button" id="restartButton">TENTAR DE NOVO <span>↻</span></button>
+    </section>
+    <div class="arrival-summary hidden" id="arrivalSummary" aria-label="Resumo da corrida">
+      <div><img src="canva-kit/assets/icone-cerveja.svg" alt=""><strong id="arrivalBeers">0</strong><span>CERVEJAS</span></div>
+      <div><img src="canva-kit/assets/icone-drink.svg" alt=""><strong id="arrivalDrinks">0</strong><span>DRINKS</span></div>
+      <div><img src="canva-kit/assets/icone-agua.svg" alt=""><strong id="arrivalWaters">0</strong><span>ÁGUAS</span></div>
+      <div><strong id="arrivalLevel">1</strong><span>NÍVEL</span></div>
+    </div>
+    <section class="screen pause-screen hidden" id="pauseScreen">
+      <div class="eyebrow">GUIA DE SOBREVIVÊNCIA</div>
+      <h2>Como jogar</h2>
+      <div class="tutorial-grid">
+        <div class="tutorial-card"><span class="tutorial-icon cone-icon">↔</span><strong>PISTA</strong><span>Troque de pista<br>← →</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-comanda.svg" alt=""></span><strong>COMANDA</strong><span>Pule por cima<br>↑</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-mesa.svg" alt=""></span><strong>MESA</strong><span>Deslize por baixo<br>↓</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-cerveja.svg" alt=""></span><strong>CERVEJA</strong><span>+100 pontos. A visão embaça mais a partir do nível 3.</span></div>
+        <div class="tutorial-card"><span class="tutorial-icon"><img src="canva-kit/assets/icone-agua.svg" alt=""></span><strong>ÁGUA</strong><span>A cada 10 cervejas que passam, mesmo sem coletar. Reduz 1 nível da embriaguez.</span></div>
+        <div class="tutorial-card tutorial-wide"><span class="tutorial-icon"><img src="canva-kit/assets/icone-drink.svg" alt=""></span><strong>DRINK</strong><span>O primeiro aparece desde o começo; depois, a cada 8 cervejas que passam. 5s invencível e +100% de velocidade; depois, +25% permanente por drink. Cervejas valem 200 durante o poder.</span></div>
+      </div>
+      <p class="tutorial-controls">Use as setas ou WASD. No celular, toque nos controles ou deslize na tela.</p>
+      <button class="primary-button" id="resumeButton">VOLTAR PRA RUA <span>→</span></button>
+    </section>
+    <div class="powerup-meter hidden" id="powerupMeter" role="meter" aria-label="Tempo restante do Drink Turbo" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span aria-hidden="true">⚡</span><div><i id="powerupFill"></i></div></div>
+    <footer class="mobile-controls" id="mobileControls" aria-label="Controles do jogo">
+      <button data-action="left" aria-label="Esquerda">←</button>
+      <div><button data-action="jump" aria-label="Pular">↑</button><button data-action="slide" aria-label="Deslizar">↓</button></div>
+      <button data-action="right" aria-label="Direita">→</button>
+    </footer>
+    <div class="version-tag">PROTÓTIPO 01 <span>•</span> SÃO PAULO, SP</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
+
