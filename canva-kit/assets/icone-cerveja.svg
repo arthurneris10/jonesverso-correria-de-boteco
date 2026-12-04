@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs><linearGradient id="beer" x1="0" x2="1"><stop stop-color="#f9bd42"/><stop offset=".55" stop-color="#d88719"/><stop offset="1" stop-color="#a9510f"/></linearGradient></defs>
+  <ellipse cx="64" cy="111" rx="25" ry="7" fill="#111827" opacity=".18"/>
+  <path d="M43 27h42l-7 77q-14 8-28 0z" fill="url(#beer)" stroke="#fff4dc" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44 29q4-12 13-6 7-15 15-5 11-8 14 6l-1 13H43z" fill="#fff5df" stroke="#fff4dc" stroke-width="3"/>
+  <path d="M51 47v43" stroke="#ffe1a2" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <path d="M49 104q15 6 30 0" fill="none" stroke="#f8f1dc" stroke-width="4"/>
+</svg>
+
